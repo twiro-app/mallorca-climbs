@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Mallorca climb calculator: times and gears</title>
+  <meta name="description" content="See how long Sa Calobra, Puig Major and other Mallorca climbs will take you, and whether your rental bike has the right gears.">
+  <link rel="canonical" href="https://twiro-app.github.io/mallorca-climbs/">
+  <meta property="og:title" content="Mallorca climb calculator">
+  <meta property="og:description" content="See how long Sa Calobra, Puig Major and other Mallorca climbs will take you, and whether your rental bike has the right gears.">
+  <meta property="og:url" content="https://twiro-app.github.io/mallorca-climbs/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header><a class="brand" href="https://twiro.app"><img src="icon.png" alt="" width="28" height="28">Twiro</a></header>
+  <main>
+    <h1>Mallorca climb calculator</h1>
+    <p>See how long a climb will take you, and whether the bike you want to rent has the right gears for it.</p>
+    <div class="tool">
+      <form id="form">
+        <div class="wide"><label for="climb">Climb</label><select id="climb"></select></div>
+        <div><label for="rider">Your weight (kg)</label><input id="rider" type="number" inputmode="decimal" min="35" max="180" step="0.1" value="75" required></div>
+        <div><label for="bike">Bike weight (kg)</label><input id="bike" type="number" inputmode="decimal" min="5" max="30" step="0.1" value="9" required></div>
+        <div class="wide"><label for="fitness">Your fitness</label><select id="fitness">
+          <option value="1.5">I rarely climb</option><option value="2.2" selected>I ride most weeks</option><option value="3">I train regularly</option><option value="own">I know my power</option></select></div>
+        <div class="wide" id="watts-field" hidden><label for="watts">Power you can hold for the climb (watts)</label><input id="watts" type="number" inputmode="numeric" min="50" max="500" value="165" required disabled></div>
+        <div><label for="ring">Smallest chainring (teeth)</label><select id="ring"><option>26</option><option>28</option><option>30</option><option>32</option><option>33</option><option selected>34</option><option>35</option><option>36</option><option>39</option><option>40</option><option>42</option></select></div>
+        <div><label for="cog">Largest cog (teeth)</label><select id="cog"><option>25</option><option>28</option><option selected>30</option><option>32</option><option>33</option><option>34</option><option>36</option><option>40</option><option>42</option><option>46</option><option>50</option></select></div>
+        <p class="note wide">The chainring is by the pedals, the cogs are on the back wheel. Rentals often list them as 50/34 and 11-30: here you need 34 and 30.</p>
+      </form>
+      <section class="panel" aria-label="Result">
+        <noscript>The calculator needs JavaScript. The climbs are listed below.</noscript>
+        <p id="invalid" hidden>Check the numbers you entered to see a result.</p>
+        <div id="result" hidden>
+          <p class="facts" id="climb-facts"></p>
+          <p class="time" id="time"></p>
+          <dl>
+            <dt>Average speed</dt><dd id="speed"></dd>
+            <dt>Pedalling speed in the easiest gear</dt><dd id="cadence"></dd>
+            <dt>The same, on the steepest ramps</dt><dd id="ramp"></dd>
+          </dl>
+          <div id="verdict" role="status"><p id="verdict-title"></p><p id="verdict-text"></p></div>
+          <p class="note" id="power"></p>
+        </div>
+      </section>
+    </div>
+
+    <h2>The climbs</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Climb figures">
+      <table>
+        <thead><tr><th scope="col">Climb</th><th scope="col">Length</th><th scope="col">Gain</th><th scope="col">Average</th><th scope="col">Steepest</th></tr></thead>
+        <tbody>
+          <tr><td>Sa Calobra<small>from the port of Sa Calobra</small></td><td>10 km</td><td>670 m</td><td>6.7%</td><td>10%</td></tr>
+          <tr><td>Puig Major<small>from Sóller</small></td><td>14.5 km</td><td>850 m</td><td>5.9%</td><td>10%</td></tr>
+          <tr><td>Coll de Sóller<small>from Sóller</small></td><td>7.7 km</td><td>440 m</td><td>5.7%</td><td>8%</td></tr>
+          <tr><td>Coll de sa Batalla<small>from Caimari</small></td><td>7.8 km</td><td>387 m</td><td>5.0%</td><td>10%</td></tr>
+          <tr><td>Coll de Femenia<small>from the Pollença side</small></td><td>7.7 km</td><td>425 m</td><td>5.5%</td><td>11%</td></tr>
+          <tr><td>Coll d'Honor<small>from Bunyola</small></td><td>6.1 km</td><td>340 m</td><td>5.6%</td><td>9%</td></tr>
+          <tr><td>Sant Salvador<small>from Felanitx</small></td><td>5 km</td><td>340 m</td><td>6.8%</td><td>11%</td></tr>
+          <tr><td>Puig de Randa<small>from Randa</small></td><td>4.8 km</td><td>254 m</td><td>5.3%</td><td>9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Guides measure these climbs from slightly different points, so other figures can differ a little. The steepest figures are approximate.</p>
+
+    <h2>How it works</h2>
+    <p>The time comes from the usual physics of cycling: your weight, the slope, rolling resistance and air resistance. It assumes a road bike, a steady effort and no wind. Heat, stops and tired legs make real times longer.</p>
+    <p>Most riders are comfortable at 70 turns of the pedals a minute or more. Below about 55, a long climb is hard on the knees and legs.</p>
+    <p>The three fitness levels stand for 1.5, 2.2 and 3 watts per kilogram of body weight. They are rough guides.</p>
+    <p>Everything is calculated in your browser. Nothing you enter is sent anywhere.</p>
+    <p class="note">Climb figures: <a href="https://www.cyclefiesta.com/multimedia/climbs/mallorca/mallorca.htm">Cycle Fiesta</a> and <a href="https://mallorcacyclinglab.com/en/hardest-climbs-mallorca">Mallorca Cycling Lab</a>, checked against map data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+  </main>
+  <footer>Made by <a href="https://twiro.app">Twiro</a>, which compares bike rentals. <a href="https://twiro.app/rentals/spain/mallorca/road-bikes">Road bikes to rent in Mallorca</a></footer>
+</body>
+</html>
